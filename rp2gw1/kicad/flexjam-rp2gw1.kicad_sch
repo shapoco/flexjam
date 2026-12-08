@@ -27377,7 +27377,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "18p"
+		(property "Value" "15p"
 			(at 112.776 181.61 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27421,7 +27421,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1548"
 			(at 111.76 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -35092,7 +35092,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SX25Y012000BC1T001"
+		(property "Value" "ABM8-272-T3"
 			(at 119.634 186.436 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35103,7 +35103,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm"
+		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 116.84 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -35158,7 +35158,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7420761"
+		(property "LCSC" "C20625731"
 			(at 116.84 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -35337,7 +35337,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "18p"
+		(property "Value" "15p"
 			(at 112.776 191.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35381,7 +35381,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1548"
 			(at 111.76 193.04 0)
 			(hide yes)
 			(show_name no)
