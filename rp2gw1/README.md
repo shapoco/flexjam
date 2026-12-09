@@ -101,14 +101,14 @@ RP2350B の GPIO20〜37 と FPGA の Bank0 (3.3V) を 18 本で接続してい�
 | 0 | GPIO20 | 44 | IOT13A / JTAGSEL_N | J1-25 | 10kΩ プルアップ |
 | 1 | GPIO21 | 48 | IOT9B / RECONFIG_N | J1-26 | 10kΩ プルアップ |
 | 2 | GPIO22 | 47 | IOT10A / GCLKT_0 | J1-27 | |
-| 3 | GPIO23 | 8 | IOT10B / GCLKC_0 | J1-28 | |
-| 4 | GPIO24 | 7 | IOT8B / TDO | J1-29 | |
-| 5 | GPIO25 | 6 | IOT9A / SCLK | J1-30 | |
-| 6 | GPIO26 | 5 | IOT8A / TDI | J1-31 | |
-| 7 | GPIO27 | 4 | IOT7A / TMS | J1-32 | |
-| 8 | GPIO28 | 3 | IOT7B / TCK | J2-1 | 4.7kΩ プルダウン |
-| 9 | GPIO29 | 46 | IOT12A / DONE | J2-2 | 10kΩ プルアップ |
-| 10 | GPIO30 | 45 | IOT12B / READY | J2-3 | 10kΩ プルアップ |
+| 3 | GPIO23 | 7 | IOT8B / TDO | J1-28 | |
+| 4 | GPIO24 | 5 | IOT8A / TDI | J1-29 | |
+| 5 | GPIO25 | 4 | IOT7A / TMS | J1-30 | |
+| 6 | GPIO26 | 3 | IOT7B / TCK | J1-31 | 4.7kΩ プルダウン |
+| 7 | GPIO27 | 46 | IOT12A / DONE | J1-32 | 10kΩ プルアップ |
+| 8 | GPIO28 | 45 | IOT12B / READY | J2-1 | 10kΩ プルアップ |
+| 9 | GPIO29 | 8 | IOT10B / GCLKC_0 | J2-2 | |
+| 10 | GPIO30 | 6 | IOT9A / SCLK | J2-3 | |
 | 11 | GPIO31 | 43 | IOT14A / MODE0 | J2-4 | 1kΩ プルダウン |
 | 12 | GPIO32 | 42 | IOT14B / MODE1 | J2-5 | 1kΩ プルダウン |
 | 13 | GPIO33 | 41 | IOT15B | J2-6 | |
@@ -124,22 +124,28 @@ MFBUS2 は FPGA のグローバルクロック入力 (GCLKT_0) につながっ�
 ### FPGA のコンフィギュレーション
 
 - **起動モード**: MODE[1:0] = 00 (AUTO BOOT) に固定されていて、電源投入時に内蔵 Flash から起動します。MODE1/MODE0 を High にするプルアップ抵抗 (R36、R38) と、RECONFIG_N のプルダウン抵抗 (R45) のパターンがありますが、未実装です。
-- **JTAG**: TDO (J1-29)、TDI (J1-31)、TMS (J1-32)、TCK (J2-1) に外部の書き込み器を接続できます。同じ信号が MFBUS4、6、7、8 として RP2350B にもつながっているので、RP2350B から書き込むこともできます。
+- **JTAG**: J1 の 28〜31 番ピン (TDO、TDI、TMS、TCK) に外部の書き込み器を接続できます。同じ信号が MFBUS3〜6 として RP2350B にもつながっているので、RP2350B から書き込むこともできます。
 - **再コンフィギュレーション**: MFBUS1 (RECONFIG_N) に Low パルスを与えると、FPGA は Flash から再起動します。
 
 ### コンフィギュレーション用ピンを通信に使う場合の制約
 
-MFBUS2、3、5、13〜17 の 8 本は制約なく使えます。それ以外のピンは FPGA のコンフィギュレーション機能と共用なので、次の点に注意してください。
+コンフィギュレーション用のピンは MFBUS の若い番号に集めてあります。どこまでを FPGA の本来の機能のまま残すかで、通信に使える連続したピンの本数が変わります。
 
-MFBUS0 (JTAGSEL_N) だけを専用ピンとして残し、MFBUS1〜17 をすべて汎用 I/O にすれば、MFBUS2〜17 の連続した 16 本 (GPIO22〜37) を双方向の通信に使えます。先頭の MFBUS2 は FPGA のクロック入力ピンなので、クロック 1 本とデータ 15 本のバスにもできます。MFBUS1 は FPGA から RP2350B への出力専用の信号 (割り込みなど) に使えます。
+| 残す機能 | 通信に使える連続ピン | 本数 |
+|---|---|---|
+| すべて (JTAG、DONE、READY、RECONFIG_N) | MFBUS9〜17 (GPIO29〜37) | 9 |
+| JTAGSEL_N、RECONFIG_N のみ | MFBUS2〜17 (GPIO22〜37) | 16 |
 
-この使い方では、FPGA が起動したあとは RECONFIG_N、JTAG、DONE、READY、MODE の機能は使えません。FPGA を再起動するには GW_SD でコア電源を入れ直します。その前に、RP2350B 側の MFBUS をすべてハイインピーダンスに戻してください。
+- **9 本の場合**: JTAG での書き込み、DONE と READY の監視、RECONFIG_N での再起動がそのまま使えます。MFBUS2 (GCLKT_0) も空いているので、RP2350B からのクロック供給と併用できます。MFBUS11、12 (MODE) を含むので、下の MODE の制約は守ってください。
+- **16 本の場合**: MFBUS0 (JTAGSEL_N) を専用ピンとして残し、MFBUS1〜17 をすべて汎用 I/O にします。先頭の MFBUS2 は FPGA のクロック入力ピンなので、クロック 1 本とデータ 15 本のバスにもできます。MFBUS1 は FPGA から RP2350B への出力専用の信号 (割り込みなど) に使えます。FPGA が起動したあとは RECONFIG_N、JTAG、DONE、READY、MODE の機能は使えません。FPGA を再起動するには GW_SD でコア電源を入れ直します。その前に、RP2350B 側の MFBUS をすべてハイインピーダンスに戻してください。
+
+MFBUS2、9、10、13〜17 の 8 本には何の制約もありません。それ以外のピンを通信に使う場合は、次の点に注意してください。
 
 - **バスの衝突**: RP2350B、FPGA、ピンヘッダにつないだ外部機器 (JTAG 書き込み器など) が同じ信号を同時に駆動しないようにするのは、ユーザーの責任です。
 - **MFBUS1 (RECONFIG_N)**: 汎用 I/O として使う場合、FPGA 側は出力専用です。コンフィギュレーション中は High である必要があります。
 - **MFBUS11、12 (MODE)**: 電源投入時と再コンフィギュレーション時に Low である必要があります。
-- **MFBUS9、10 (DONE、READY)**: コンフィギュレーション中に RP2350B から Low を出力すると、FPGA が起動しません。
-- **MFBUS4、6、7、8 (JTAG) と MFBUS0 (JTAGSEL_N)**: 両方を同時に汎用 I/O にすることはできません。JTAG ピンを汎用 I/O にした場合、MFBUS0 を Low にすると JTAG 機能に戻ります。このとき MFBUS11 (MODE0) も Low である必要があります。
+- **MFBUS7、8 (DONE、READY)**: コンフィギュレーション中に RP2350B から Low を出力すると、FPGA が起動しません。
+- **MFBUS3〜6 (JTAG) と MFBUS0 (JTAGSEL_N)**: 両方を同時に汎用 I/O にすることはできません。JTAG ピンを汎用 I/O にした場合、MFBUS0 を Low にすると JTAG 機能に戻ります。このとき MFBUS11 (MODE0) も Low である必要があります。
 
 ## FPGA 用の発振器
 
@@ -189,9 +195,9 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 | 21 | GPIO19 | 22 | BOOTSEL |
 | 23 | GND | 24 | 3V3 |
 | 25 | MFBUS0 (JTAGSEL_N) | 26 | MFBUS1 (RECONFIG_N) |
-| 27 | MFBUS2 (GCLKT_0) | 28 | MFBUS3 (GCLKC_0) |
-| 29 | MFBUS4 (TDO) | 30 | MFBUS5 (SCLK) |
-| 31 | MFBUS6 (TDI) | 32 | MFBUS7 (TMS) |
+| 27 | MFBUS2 (GCLKT_0) | 28 | MFBUS3 (TDO) |
+| 29 | MFBUS4 (TDI) | 30 | MFBUS5 (TMS) |
+| 31 | MFBUS6 (TCK) | 32 | MFBUS7 (DONE) |
 
 ### J2 (2×12、下辺): MFBUS、FPGA の Bank1
 
@@ -199,8 +205,8 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 
 | ピン (外側) | 信号 | ピン (内側) | 信号 |
 |---|---|---|---|
-| 1 | MFBUS8 (TCK) | 2 | MFBUS9 (DONE) |
-| 3 | MFBUS10 (READY) | 4 | MFBUS11 (MODE0) |
+| 1 | MFBUS8 (READY) | 2 | MFBUS9 (GCLKC_0) |
+| 3 | MFBUS10 (SCLK) | 4 | MFBUS11 (MODE0) |
 | 5 | MFBUS12 (MODE1) | 6 | MFBUS13 |
 | 7 | MFBUS14 | 8 | MFBUS15 |
 | 9 | MFBUS16 | 10 | MFBUS17 |

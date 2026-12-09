@@ -9803,7 +9803,7 @@
 	)
 	(text "TDO"
 		(exclude_from_sim no)
-		(at 217.17 190.5 0)
+		(at 217.17 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9836,7 +9836,7 @@
 	)
 	(text "TMS"
 		(exclude_from_sim no)
-		(at 217.17 198.12 0)
+		(at 217.17 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9878,9 +9878,20 @@
 		)
 		(uuid "49f119b3-85cb-45eb-909d-1be6991a84c0")
 	)
+	(text "MODE0"
+		(exclude_from_sim no)
+		(at 242.57 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4da3c84d-2110-4af1-963e-e779c8760f2b")
+	)
 	(text "TCK"
 		(exclude_from_sim no)
-		(at 217.17 200.66 0)
+		(at 217.17 195.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9888,6 +9899,17 @@
 			(justify left bottom)
 		)
 		(uuid "50d47859-a151-423b-afa7-a1f6d88352e2")
+	)
+	(text "MODE1"
+		(exclude_from_sim no)
+		(at 217.17 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5522d874-ea02-4559-82c4-46a605a3c171")
 	)
 	(text "JTAGSEL_N"
 		(exclude_from_sim no)
@@ -9902,7 +9924,7 @@
 	)
 	(text "DONE"
 		(exclude_from_sim no)
-		(at 217.17 203.2 0)
+		(at 217.17 198.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9926,7 +9948,7 @@
 	)
 	(text "READY"
 		(exclude_from_sim no)
-		(at 217.17 208.28 0)
+		(at 217.17 200.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10000,9 +10022,20 @@
 		)
 		(uuid "c47c7535-bd78-4170-bd96-61bfc2095a64")
 	)
+	(text "MODE1"
+		(exclude_from_sim no)
+		(at 242.57 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c6cc356d-b792-48bf-8235-5f80c772823b")
+	)
 	(text "TDI"
 		(exclude_from_sim no)
-		(at 217.17 195.58 0)
+		(at 217.17 190.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10032,6 +10065,17 @@
 			(justify right bottom)
 		)
 		(uuid "eaaad0fe-280f-4237-aafd-e680e5503a06")
+	)
+	(text "MODE0"
+		(exclude_from_sim no)
+		(at 217.17 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "efc0af9a-8fe7-4da5-82a2-f6de7207159a")
 	)
 	(junction
 		(at 157.48 243.84)
@@ -16081,6 +16125,16 @@
 		)
 		(uuid "16937a83-6930-47cd-8a24-3a09fe655fee")
 	)
+	(label "MFBUS9"
+		(at 243.84 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "17be1afd-c77d-49df-96cf-076a8fdf776e")
+	)
 	(label "RP_GP14"
 		(at 353.06 63.5 180)
 		(effects
@@ -16331,6 +16385,16 @@
 		)
 		(uuid "36fb2278-18de-40d4-8584-3c0a39104deb")
 	)
+	(label "MFBUS10"
+		(at 243.84 218.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "37932642-2db9-46ee-a5f8-d25d3466e8e6")
+	)
 	(label "3V3EN"
 		(at 167.64 63.5 0)
 		(effects
@@ -16411,6 +16475,16 @@
 		)
 		(uuid "412306d8-6870-41b4-92f3-a2afbff0f452")
 	)
+	(label "MFBUS6"
+		(at 243.84 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41fa8f62-abeb-4253-9b71-751eaf32bdf7")
+	)
 	(label "GW_IOR7A"
 		(at 363.22 213.36 180)
 		(effects
@@ -16441,15 +16515,15 @@
 		)
 		(uuid "46a3f824-aa38-4c34-b2e5-ea56f4098928")
 	)
-	(label "MFBUS6"
-		(at 243.84 215.9 0)
+	(label "MFBUS3"
+		(at 243.84 220.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "46afc5e4-f362-46e5-b6be-c1137693dd05")
+		(uuid "47947697-d3bc-44b7-a00c-88f5a8c9b7d1")
 	)
 	(label "GW_IOR3A"
 		(at 355.6 127 90)
@@ -16511,25 +16585,15 @@
 		)
 		(uuid "4b20a40a-7e73-40ac-bcdd-07dacf62c44f")
 	)
-	(label "MFBUS10"
-		(at 243.84 200.66 0)
+	(label "MFBUS7"
+		(at 243.84 203.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4ba82ee7-1b75-4c4e-98d5-b9b38d472297")
-	)
-	(label "MFBUS4"
-		(at 243.84 220.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "52779f64-d5ce-46f8-b5c5-a3037317eed6")
+		(uuid "4b2dacb5-2638-4c03-b88a-105cbf361aaf")
 	)
 	(label "GW_IOR6E"
 		(at 363.22 218.44 180)
@@ -16931,16 +16995,6 @@
 		)
 		(uuid "84dda083-4473-4a43-a5e8-2d69bbc6f598")
 	)
-	(label "MFBUS5"
-		(at 243.84 218.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "87b45e00-d4dc-484d-8c0a-39cf8ed35326")
-	)
 	(label "VBUS"
 		(at 25.4 66.04 0)
 		(effects
@@ -17001,16 +17055,6 @@
 		)
 		(uuid "8f921723-5bad-4ebd-8e7c-607b8669d81c")
 	)
-	(label "MFBUS8"
-		(at 243.84 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "90d60852-bc3d-4cfd-953c-84d8c4629ec5")
-	)
 	(label "MFBUS1"
 		(at 353.06 76.2 180)
 		(effects
@@ -17061,6 +17105,16 @@
 		)
 		(uuid "96113d43-620b-44b5-9b3a-43c2ae48269b")
 	)
+	(label "MFBUS4"
+		(at 243.84 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "989c928c-34a7-4fb3-8930-6c943560fc92")
+	)
 	(label "MFBUS14"
 		(at 347.98 127 90)
 		(effects
@@ -17090,16 +17144,6 @@
 			(justify left bottom)
 		)
 		(uuid "9b228a81-77d1-4f12-8870-28894feee249")
-	)
-	(label "MFBUS3"
-		(at 243.84 223.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9b375c35-d106-4705-8a5c-cd72b59a1b30")
 	)
 	(label "MFBUS17"
 		(at 243.84 180.34 0)
@@ -17311,7 +17355,7 @@
 		)
 		(uuid "b8812243-a79d-4007-ae79-a676d30b8c94")
 	)
-	(label "MFBUS7"
+	(label "MFBUS5"
 		(at 243.84 213.36 0)
 		(effects
 			(font
@@ -17319,7 +17363,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b9ad7564-d96f-45a9-b34d-e9d7580b8dcf")
+		(uuid "b8c6be7a-afce-41ed-82e2-2112be11b431")
 	)
 	(label "GW_SD"
 		(at 246.38 71.12 0)
@@ -17520,6 +17564,16 @@
 			(justify left bottom)
 		)
 		(uuid "d0dc9e32-5077-488d-a54d-cda4859c05e5")
+	)
+	(label "MFBUS8"
+		(at 243.84 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d10055d7-1199-4af3-a126-e4c015007bf2")
 	)
 	(label "GW_IOR5A"
 		(at 355.6 68.58 0)
@@ -17880,16 +17934,6 @@
 			(justify left bottom)
 		)
 		(uuid "f2071962-fbf8-47a9-863f-40347edf0cb2")
-	)
-	(label "MFBUS9"
-		(at 243.84 203.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f2dc8c09-b60f-4904-a9cb-a47df5057956")
 	)
 	(label "RP_QSPI_D0"
 		(at 114.3 167.64 0)
