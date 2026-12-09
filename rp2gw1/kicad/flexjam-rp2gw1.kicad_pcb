@@ -31052,6 +31052,16 @@
 		(uuid "f1de7067-0cce-4ae7-b2c8-9217d8f16618")
 	)
 	(gr_line
+		(start 64.548 81.28)
+		(end 65.31 81.28)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "554c946a-d33e-4792-abaf-8b7823670618")
+	)
+	(gr_line
 		(start 64.77 77.47)
 		(end 64.77 52.07)
 		(stroke
