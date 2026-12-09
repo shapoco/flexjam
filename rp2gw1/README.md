@@ -14,7 +14,7 @@ RP2350B と Gowin GW1NZ-1 を 1 枚に載せたブレイクアウトボードで
 | Flash | W25Q128JV (16MB、QSPI) |
 | PSRAM | APS6404L-3SQR (8MB、QSPI、CS は GPIO47) |
 | マイコン用クロック | 12MHz 水晶 |
-| FPGA 用クロック | RP2350B から供給 (GPIO21)、またはオプションの 27MHz 発振器 |
+| FPGA 用クロック | 27MHz 発振器、または RP2350B から供給 (GPIO22) |
 | USB | Type-C (USB 2.0、RP2350B に接続) |
 | 電源 | USB、VSYS ピン、LiPo バッテリー (1 セル) のいずれかから給電し、昇降圧 DC/DC で 3.3V を生成 |
 | バッテリー充電 | MCP73831 (4.2V、約 370mA)、USB 給電時に充電 |
@@ -57,7 +57,7 @@ USB VBUS ─ ポリヒューズ ─┬─ ショットキー ─┬─ 昇降圧
 
 FPGA Bank1 の I/O 電圧を 3.3V 以外にする場合は、0Ω 抵抗 (R46) を取り外し、J3 の 6 番ピン (VCCIO1) に外部から給電します。
 
-- 対応電圧は 1.2〜3.3V です。ただしオプションの発振器を使う場合は 1.8V 以上が必要です。
+- 対応電圧は 1.2〜3.3V です。ただし発振器 (Y2) の動作電圧は 1.8V 以上です。1.8V 未満にする場合は、発振器を使えないものとして扱ってください。
 - **VCCIO1 は 3V3 以下を常に保ってください。** 3V3 が立ち上がる前に VCCIO1 を印加すると、FPGA に大きなリーク電流が流れます。
 - VCCIO1 が未給電だと FPGA は起動しません。
 - R46 を外したあとで 3.3V に戻したい場合は、J3 の 6 番 (VCCIO1) と 8 番 (3V3) をジャンパで短絡します。2 本は隣り合っています。
@@ -98,17 +98,17 @@ RP2350B の GPIO20〜37 と FPGA の Bank0 (3.3V) を 18 本で接続してい�
 
 | MFBUS | RP2350B | FPGA ピン | FPGA 側の機能 | ヘッダ | 基板上の抵抗 |
 |---|---|---|---|---|---|
-| 0 | GPIO20 | 48 | IOT9B / RECONFIG_N | J1-25 | 10kΩ プルアップ |
-| 1 | GPIO21 | 47 | IOT10A / GCLKT_0 | J1-26 | |
-| 2 | GPIO22 | 8 | IOT10B / GCLKC_0 | J1-27 | |
-| 3 | GPIO23 | 5 | IOT8A / TDI | J1-28 | |
+| 0 | GPIO20 | 44 | IOT13A / JTAGSEL_N | J1-25 | 10kΩ プルアップ |
+| 1 | GPIO21 | 48 | IOT9B / RECONFIG_N | J1-26 | 10kΩ プルアップ |
+| 2 | GPIO22 | 47 | IOT10A / GCLKT_0 | J1-27 | |
+| 3 | GPIO23 | 8 | IOT10B / GCLKC_0 | J1-28 | |
 | 4 | GPIO24 | 7 | IOT8B / TDO | J1-29 | |
-| 5 | GPIO25 | 3 | IOT7B / TCK | J1-30 | 4.7kΩ プルダウン |
-| 6 | GPIO26 | 4 | IOT7A / TMS | J1-31 | |
-| 7 | GPIO27 | 46 | IOT12A / DONE | J1-32 | 10kΩ プルアップ |
-| 8 | GPIO28 | 45 | IOT12B / READY | J2-1 | 10kΩ プルアップ |
-| 9 | GPIO29 | 44 | IOT13A / JTAGSEL_N | J2-2 | 10kΩ プルアップ |
-| 10 | GPIO30 | 6 | IOT9A / SCLK | J2-3 | |
+| 5 | GPIO25 | 6 | IOT9A / SCLK | J1-30 | |
+| 6 | GPIO26 | 5 | IOT8A / TDI | J1-31 | |
+| 7 | GPIO27 | 4 | IOT7A / TMS | J1-32 | |
+| 8 | GPIO28 | 3 | IOT7B / TCK | J2-1 | 4.7kΩ プルダウン |
+| 9 | GPIO29 | 46 | IOT12A / DONE | J2-2 | 10kΩ プルアップ |
+| 10 | GPIO30 | 45 | IOT12B / READY | J2-3 | 10kΩ プルアップ |
 | 11 | GPIO31 | 43 | IOT14A / MODE0 | J2-4 | 1kΩ プルダウン |
 | 12 | GPIO32 | 42 | IOT14B / MODE1 | J2-5 | 1kΩ プルダウン |
 | 13 | GPIO33 | 41 | IOT15B | J2-6 | |
@@ -119,32 +119,36 @@ RP2350B の GPIO20〜37 と FPGA の Bank0 (3.3V) を 18 本で接続してい�
 
 ### FPGA へのクロック供給
 
-MFBUS1 は FPGA のグローバルクロック入力 (GCLKT_0) につながっています。RP2350B の GPIO21 はクロック出力機能 (CLOCK GPOUT0) を持つので、RP2350B から FPGA にクロックを供給できます。
+MFBUS2 は FPGA のグローバルクロック入力 (GCLKT_0) につながっています。RP2350B の GPIO22 から PIO または PWM (PWM3 A) でクロックを出力すれば、RP2350B から FPGA にクロックを供給できます。周波数の上限はシステムクロックの 1/2 です。GPIO22 にはクロック出力機能 (CLOCK GPOUT) はありません。
 
 ### FPGA のコンフィギュレーション
 
 - **起動モード**: MODE[1:0] = 00 (AUTO BOOT) に固定されていて、電源投入時に内蔵 Flash から起動します。MODE1/MODE0 を High にするプルアップ抵抗 (R36、R38) と、RECONFIG_N のプルダウン抵抗 (R45) のパターンがありますが、未実装です。
-- **JTAG**: J1 の 28〜31 番ピン (TDI、TDO、TCK、TMS) に外部の書き込み器を接続できます。同じ信号が MFBUS3〜6 として RP2350B にもつながっているので、RP2350B から書き込むこともできます。
-- **再コンフィギュレーション**: MFBUS0 (RECONFIG_N) に Low パルスを与えると、FPGA は Flash から再起動します。
+- **JTAG**: TDO (J1-29)、TDI (J1-31)、TMS (J1-32)、TCK (J2-1) に外部の書き込み器を接続できます。同じ信号が MFBUS4、6、7、8 として RP2350B にもつながっているので、RP2350B から書き込むこともできます。
+- **再コンフィギュレーション**: MFBUS1 (RECONFIG_N) に Low パルスを与えると、FPGA は Flash から再起動します。
 
 ### コンフィギュレーション用ピンを通信に使う場合の制約
 
-MFBUS1、2、10、13〜17 の 8 本は制約なく使えます。それ以外のピンは FPGA のコンフィギュレーション機能と共用なので、次の点に注意してください。
+MFBUS2、3、5、13〜17 の 8 本は制約なく使えます。それ以外のピンは FPGA のコンフィギュレーション機能と共用なので、次の点に注意してください。
+
+MFBUS0 (JTAGSEL_N) だけを専用ピンとして残し、MFBUS1〜17 をすべて汎用 I/O にすれば、MFBUS2〜17 の連続した 16 本 (GPIO22〜37) を双方向の通信に使えます。先頭の MFBUS2 は FPGA のクロック入力ピンなので、クロック 1 本とデータ 15 本のバスにもできます。MFBUS1 は FPGA から RP2350B への出力専用の信号 (割り込みなど) に使えます。
+
+この使い方では、FPGA が起動したあとは RECONFIG_N、JTAG、DONE、READY、MODE の機能は使えません。FPGA を再起動するには GW_SD でコア電源を入れ直します。その前に、RP2350B 側の MFBUS をすべてハイインピーダンスに戻してください。
 
 - **バスの衝突**: RP2350B、FPGA、ピンヘッダにつないだ外部機器 (JTAG 書き込み器など) が同じ信号を同時に駆動しないようにするのは、ユーザーの責任です。
-- **MFBUS0 (RECONFIG_N)**: 汎用 I/O として使う場合、FPGA 側は出力専用です。コンフィギュレーション中は High である必要があります。
+- **MFBUS1 (RECONFIG_N)**: 汎用 I/O として使う場合、FPGA 側は出力専用です。コンフィギュレーション中は High である必要があります。
 - **MFBUS11、12 (MODE)**: 電源投入時と再コンフィギュレーション時に Low である必要があります。
-- **MFBUS7、8 (DONE、READY)**: コンフィギュレーション中に RP2350B から Low を出力すると、FPGA が起動しません。
-- **MFBUS3〜6 (JTAG) と MFBUS9 (JTAGSEL_N)**: 両方を同時に汎用 I/O にすることはできません。JTAG ピンを汎用 I/O にした場合、MFBUS9 を Low にすると JTAG 機能に戻ります。
+- **MFBUS9、10 (DONE、READY)**: コンフィギュレーション中に RP2350B から Low を出力すると、FPGA が起動しません。
+- **MFBUS4、6、7、8 (JTAG) と MFBUS0 (JTAGSEL_N)**: 両方を同時に汎用 I/O にすることはできません。JTAG ピンを汎用 I/O にした場合、MFBUS0 を Low にすると JTAG 機能に戻ります。このとき MFBUS11 (MODE0) も Low である必要があります。
 
-## オプションの発振器
+## FPGA 用の発振器
 
-FPGA 用の 27MHz 発振器 (Y2: OT252027MJBA4SL、2.5×2.0mm) を実装できるパターンがあります。発振器本体は未実装で、必要に応じてユーザーが実装します。
+FPGA 用に 27MHz の発振器 (Y2: OT252027MJBA4SL) を実装しています。
 
 - 出力は 22Ω を介して FPGA の 33 番ピン (IOR5A / GCLKT_2 / RPLL_T_in) に入ります。PLL の専用入力ピンです。
 - 電源は VCCIO1 から取ります。発振器の動作電圧は 1.8〜3.3V です。
 - **GW_OSC_EN** (GPIO38) で出力を制御します。High またはハイインピーダンスで発振、Low で停止 (出力ハイインピーダンス) です。初期状態では発振します。
-- IOR5A は J3 の 14 番ピンと共用です。発振器を実装した状態でこのピンを別の用途に使う場合は、GPIO38 を Low にしてください。
+- IOR5A は J3 の 14 番ピンと共用です。初期状態では発振器がこのピンを駆動しています。別の用途に使う場合は、GPIO38 を Low にして発振器を止めてください。
 
 ## ピンヘッダ
 
@@ -184,10 +188,10 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 | 19 | GPIO17 | 20 | GPIO18 |
 | 21 | GPIO19 | 22 | BOOTSEL |
 | 23 | GND | 24 | 3V3 |
-| 25 | MFBUS0 (RECONFIG_N) | 26 | MFBUS1 (GCLKT_0) |
-| 27 | MFBUS2 (GCLKC_0) | 28 | MFBUS3 (TDI) |
-| 29 | MFBUS4 (TDO) | 30 | MFBUS5 (TCK) |
-| 31 | MFBUS6 (TMS) | 32 | MFBUS7 (DONE) |
+| 25 | MFBUS0 (JTAGSEL_N) | 26 | MFBUS1 (RECONFIG_N) |
+| 27 | MFBUS2 (GCLKT_0) | 28 | MFBUS3 (GCLKC_0) |
+| 29 | MFBUS4 (TDO) | 30 | MFBUS5 (SCLK) |
+| 31 | MFBUS6 (TDI) | 32 | MFBUS7 (TMS) |
 
 ### J2 (2×12、下辺): MFBUS、FPGA の Bank1
 
@@ -195,8 +199,8 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 
 | ピン (外側) | 信号 | ピン (内側) | 信号 |
 |---|---|---|---|
-| 1 | MFBUS8 (READY) | 2 | MFBUS9 (JTAGSEL_N) |
-| 3 | MFBUS10 (SCLK) | 4 | MFBUS11 (MODE0) |
+| 1 | MFBUS8 (TCK) | 2 | MFBUS9 (DONE) |
+| 3 | MFBUS10 (READY) | 4 | MFBUS11 (MODE0) |
 | 5 | MFBUS12 (MODE1) | 6 | MFBUS13 |
 | 7 | MFBUS14 | 8 | MFBUS15 |
 | 9 | MFBUS16 | 10 | MFBUS17 |
@@ -237,7 +241,7 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 |---|---|
 | 0〜19 | ユーザー用 (J1) |
 | 20〜37 | MFBUS0〜17 (FPGA Bank0、J1、J2) |
-| 38 | GW_OSC_EN: FPGA 用発振器の制御 (J3-16)。発振器を使わない場合はユーザー用 |
+| 38 | GW_OSC_EN: FPGA 用発振器の制御 (J3-16) |
 | 39 | GW_SD: FPGA コア電源の遮断 (J3-15) |
 | 40〜46 | ユーザー用、ADC0〜6 (J3) |
 | 47 | PSRAM のチップセレクト (10kΩ プルアップ) |
@@ -253,7 +257,6 @@ J1、J2、J3 は基板の左辺、下辺、右辺に沿ってコの字に並び�
 | 部品 | 内容 |
 |---|---|
 | J1、J2、J3、J5 | ピンヘッダ |
-| Y2 | FPGA 用 27MHz 発振器 |
 | R36、R38 | MODE1、MODE0 のプルアップ (10kΩ) |
 | R45 | RECONFIG_N のプルダウン (10kΩ) |
 | R50 | DC/DC を PWM モードにする 0Ω |
