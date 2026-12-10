@@ -1,2 +1,6 @@
-# flexjam
-Breakout board featuring the RP2350 and GW1NZ
+# [WIP] FlexJam
+
+Breakout board featuring the RP2350 and GW1NZ-1 FPGA.
+
+- [Schematic](https://kicanvas.org/?github=https://github.com/shapoco/flexjam/blob/main/rp2gw1/kicad/flexjam-rp2gw1.kicad_sch)
+- [PCB](https://kicanvas.org/?github=https://github.com/shapoco/flexjam/blob/main/rp2gw1/kicad/flexjam-rp2gw1.kicad_pcb)
