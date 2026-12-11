@@ -2,8 +2,10 @@
 
 RP2350B と Gowin GW1NZ-1 を 1 枚に載せたブレイクアウトボードです。マイコンと FPGA を 18 本のバス (MFBUS) で直結し、残りの I/O はすべてピンヘッダに引き出しています。LiPo バッテリーの充電回路も載っています。
 
-> [!NOTE]
-> このドキュメントは回路図 ([kicad/flexjam-rp2gw1.kicad_sch](kicad/flexjam-rp2gw1.kicad_sch)) と基板 ([kicad/flexjam-rp2gw1.kicad_pcb](kicad/flexjam-rp2gw1.kicad_pcb)) の Rev.1 から抽出した仕様です。実機での動作確認はまだ行っていません。
+## 設計データ
+
+- [回路図](https://kicanvas.org/?github=https://github.com/shapoco/flexjam/blob/main/rp2gw1/kicad/flexjam-rp2gw1.kicad_sch)
+- [PCB](https://kicanvas.org/?github=https://github.com/shapoco/flexjam/blob/main/rp2gw1/kicad/flexjam-rp2gw1.kicad_pcb)
 
 ## 概要
 
